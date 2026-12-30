@@ -1228,6 +1228,16 @@
       </div>
     </section><!-- /Contact Section -->
 
+  <section id="proyek" class="section">
+      <div class="container">
+        <a href="#portfolio" class="btn btn-outline-secondary mb-4"><i class="bi bi-arrow-left"></i> Kembali ke Portfolio</a>
+        <div class="row gy-4">
+          <div class="col-lg-8"><img id="pd-img" src="data:," alt=""><div id="pd-thumbs"></div></div>
+          <div class="col-lg-4"><h2 id="pd-title"></h2><p id="pd-date"></p><div id="pd-badges" class="portfolio-badges mb-3"></div><div id="pd-desc"></div></div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer id="footer" class="footer position-relative">
@@ -1311,6 +1321,81 @@
       });
     }
   </script>
+
+<style>
+  #proyek{display:none;min-height:100vh}
+  body.lihat-proyek main>section:not(#proyek){display:none}
+  body.lihat-proyek #proyek{display:block}
+  .portfolio-wrap{cursor:pointer}
+  #pd-img{width:100%;height:70vh;object-fit:contain;background:#000;border-radius:10px}
+  #pd-thumbs{display:flex;gap:8px;overflow-x:auto;margin-top:12px}
+  #pd-thumbs button{padding:0;border:2px solid transparent;border-radius:6px;background:none;flex:0 0 auto}
+  #pd-thumbs button.active{border-color:var(--accent-color)}
+  #pd-thumbs img{width:90px;height:64px;object-fit:cover;border-radius:4px;display:block}
+</style>
+<script>
+(function () {
+  // Tambahkan atau ubah detail tiap proyek di sini (urutan sesuai kartu)
+  var detail = [
+    ['Proyek pengabdian masyarakat berupa instalasi Penerangan Jalan Umum (PJU) tenaga surya di Desa Curah Manis, Jember.', 'Memanfaatkan energi terbarukan untuk penerangan jalan desa.'],
+    ['Lanjutan program PJU panel surya, dilaksanakan di Desa Jenggawah, Jember.', 'Mencakup perluasan titik instalasi dan peningkatan kapasitas sistem.'],
+    ['Tugas akhir berupa sistem autofokus mikroskop menggunakan Reinforcement Learning dengan algoritma PPO (Proximal Policy Optimization).', 'Operator Laplacian dipakai sebagai reward function. Sistem diimplementasikan pada Raspberry Pi 5 dengan motor NEMA 23. Hasil yang dicatat: success rate 57%, 100 episode.'],
+    ['Otomatisasi pemotongan kayu berbasis PLC Omron CP1E.', 'Menggunakan 3 sensor proximity, konveyor, gergaji, dan pneumatik, diprogram dengan ladder diagram (KEEP relay) serta dilengkapi desain HMI.']
+  ];
+  var cards = document.querySelectorAll('#portfolio .portfolio-item');
+  var $ = function (id) { return document.getElementById(id); };
+
+  function pilih(src, btn) {
+    $('pd-img').src = src;
+    document.querySelectorAll('#pd-thumbs button').forEach(function (b) { b.classList.toggle('active', b === btn); });
+  }
+
+  function tampil() {
+    var m = location.hash.match(/^#proyek-(\d+)$/);
+    var card = m && cards[m[1] - 1];
+    var sedang = document.body.classList.contains('lihat-proyek');
+    document.body.classList.toggle('lihat-proyek', !!card);
+    if (!card) {
+      if (sedang) setTimeout(function () {
+        window.dispatchEvent(new Event('resize'));
+        var t = location.hash && document.querySelector(location.hash);
+        if (t) t.scrollIntoView();
+      }, 50);
+      return;
+    }
+    $('pd-title').textContent = card.querySelector('.portfolio-title').textContent;
+    $('pd-date').textContent = card.querySelector('.portfolio-date').textContent;
+    $('pd-badges').innerHTML = card.querySelector('.portfolio-badges').innerHTML;
+    var teks = detail[m[1] - 1] || [card.querySelector('.portfolio-desc').textContent];
+    $('pd-desc').innerHTML = teks.map(function (t) { return '<p>' + t + '</p>'; }).join('');
+    $('pd-img').alt = $('pd-title').textContent;
+    $('pd-thumbs').innerHTML = '';
+    card.querySelectorAll('.pf-slide-img').forEach(function (img, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Foto ' + (i + 1));
+      b.innerHTML = '<img src="' + img.getAttribute('src') + '" alt="">';
+      b.onclick = function () { pilih(img.getAttribute('src'), b); };
+      $('pd-thumbs').appendChild(b);
+      if (i === 0) b.onclick();
+    });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  cards.forEach(function (card, i) {
+    var wrap = card.querySelector('.portfolio-wrap');
+    wrap.tabIndex = 0;
+    function buka(e) {
+      if (e.target.closest('.pf-btn, .pf-dot')) return;
+      location.hash = 'proyek-' + (i + 1);
+    }
+    wrap.addEventListener('click', buka);
+    wrap.addEventListener('keydown', function (e) { if (e.key === 'Enter') buka(e); });
+  });
+  window.addEventListener('hashchange', tampil);
+  window.addEventListener('load', tampil);
+})();
+</script>
 
 </body>
 </html>
