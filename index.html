@@ -137,6 +137,7 @@
       text-justify: inter-word;
     }
   </style>
+<style>#pf-slider-5 .pf-slide-img{object-fit:contain;background:#fff}</style>
 </head>
 
 <body class="index-page">
@@ -810,6 +811,7 @@
                   <li data-filter=".filter-energi">Energi Terbarukan</li>
                   <li data-filter=".filter-ai">AI &amp; Robotika</li>
                   <li data-filter=".filter-plc">Otomasi PLC</li>
+                  <li data-filter=".filter-panel">Desain Panel</li>
                 </ul>
               </div>
             </div>
@@ -928,7 +930,7 @@
 
                 <!-- ════════════════════════════════════════════════════════
                      PORTFOLIO 2 – PJU Jenggawah 2024
-                     Slides: portfolio-2.jpg  |  jenggawah1.jpg  (2 total)
+                     Slides: portfolio-2.jpg  |  jenggawah.jpg  (2 total)
                      ════════════════════════════════════════════════════════ -->
                 <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-energi">
                   <div class="portfolio-wrap">
@@ -940,7 +942,7 @@
                                class="pf-slide-img" loading="lazy">
                         </div>
                         <div class="pf-slide">
-                          <img src="assets/img/portfolio/jenggawah1.jpg"
+                          <img src="assets/img/portfolio/jenggawah.jpg"
                                alt="PJU Jenggawah 2024 – foto 2"
                                class="pf-slide-img" loading="lazy">
                         </div>
@@ -974,7 +976,7 @@
                 <!-- ════════════════════════════════════════════════════════
                      PORTFOLIO 3 – Autofokus Mikroskop PPO
                      Slides: portfolio-3.jpg | Microscope1.jpg | Microscope2.jpg
-                             Microscop3.jpg  | Microscope3.jpg | Microscope4.jpg
+                             Microscope7.jpg  | Microscope3.jpg | Microscope4.jpg
                              Microscope5.jpg | Microscope6.jpg   (8 total)
                      ════════════════════════════════════════════════════════ -->
                 <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-ai">
@@ -994,7 +996,7 @@
                                alt="Mikroskop PPO – foto 3" class="pf-slide-img" loading="lazy">
                         </div>
                         <div class="pf-slide">
-                          <img src="assets/img/portfolio/Microscop3.jpg"
+                          <img src="assets/img/portfolio/Microscope7.jpg"
                                alt="Mikroskop PPO – foto 4" class="pf-slide-img" loading="lazy">
                         </div>
                         <div class="pf-slide">
@@ -1101,6 +1103,30 @@
                   </div>
                 </div><!-- /Portfolio 4 -->
 
+              <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-panel">
+                  <div class="portfolio-wrap">
+                    <div class="pf-slider" id="pf-slider-5">
+                      <div class="pf-slides" id="pf-slides-5"><div class="pf-slide"><img src="assets/img/portfolio/Panel%201.jpeg" alt="Desain LVMDP – foto 1" class="pf-slide-img" loading="lazy"></div><div class="pf-slide"><img src="assets/img/portfolio/Panel%202.jpeg" alt="Desain LVMDP – foto 2" class="pf-slide-img" loading="lazy"></div></div>
+                      <button class="pf-btn prev" onclick="pfPrev(5)" aria-label="Sebelumnya"><i class="bi bi-chevron-left"></i></button>
+                      <button class="pf-btn next" onclick="pfNext(5)" aria-label="Berikutnya"><i class="bi bi-chevron-right"></i></button>
+                      <div class="pf-dots" id="pf-dots-5"><span class="pf-dot active" onclick="pfGoto(5,0)"></span><span class="pf-dot" onclick="pfGoto(5,1)"></span></div>
+                      <div class="pf-counter" id="pf-counter-5">1 / 2</div>
+                    </div>
+                    <div class="portfolio-overlay">
+                      <div class="portfolio-cat">Desain Panel</div>
+                      <h4 class="portfolio-title">Desain 3D Panel LVMDP</h4>
+                      <div class="portfolio-date">Proyek Desain Elektrikal</div>
+                      <div class="portfolio-desc">Desain 3D susunan komponen LVMDP (Low Voltage Main Distribution Panel): ACB, busbar, MCCB, dan jalur penghantar.</div>
+                      <div class="portfolio-badges">
+                        <span class="pbadge pbadge-purple">LVMDP</span>
+                        <span class="pbadge pbadge-blue">ACB &amp; MCCB</span>
+                        <span class="pbadge pbadge-amber">Busbar</span>
+                        <span class="pbadge pbadge-green">Desain 3D</span>
+                      </div>
+                    </div>
+                  </div>
+                </div><!-- /Portfolio 5 -->
+
               </div><!-- /portfolio-container -->
             </div><!-- /col-lg-9 -->
           </div><!-- /row -->
@@ -1115,9 +1141,9 @@
            ══════════════════════════════════════════════════════════ -->
       <script>
         // Current slide index untuk masing-masing portfolio (isolated)
-        var pfState = { 1: 0, 2: 0, 3: 0, 4: 0 };
+        var pfState = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
         // Total jumlah slide per portfolio
-        var pfTotal = { 1: 2, 2: 2, 3: 8, 4: 4 };
+        var pfTotal = { 1: 2, 2: 2, 3: 8, 4: 4, 5: 2 };
 
         function pfUpdate(id) {
           var idx   = pfState[id];
@@ -1340,7 +1366,8 @@
     ['Proyek pengabdian masyarakat berupa instalasi Penerangan Jalan Umum (PJU) tenaga surya di Desa Curah Manis, Jember.', 'Memanfaatkan energi terbarukan untuk penerangan jalan desa.'],
     ['Lanjutan program PJU panel surya, dilaksanakan di Desa Jenggawah, Jember.', 'Mencakup perluasan titik instalasi dan peningkatan kapasitas sistem.'],
     ['Tugas akhir berupa sistem autofokus mikroskop menggunakan Reinforcement Learning dengan algoritma PPO (Proximal Policy Optimization).', 'Operator Laplacian dipakai sebagai reward function. Sistem diimplementasikan pada Raspberry Pi 5 dengan motor NEMA 23. Hasil yang dicatat: success rate 57%, 100 episode.'],
-    ['Otomatisasi pemotongan kayu berbasis PLC Omron CP1E.', 'Menggunakan 3 sensor proximity, konveyor, gergaji, dan pneumatik, diprogram dengan ladder diagram (KEEP relay) serta dilengkapi desain HMI.']
+    ['Otomatisasi pemotongan kayu berbasis PLC Omron CP1E.', 'Menggunakan 3 sensor proximity, konveyor, gergaji, dan pneumatik, diprogram dengan ladder diagram (KEEP relay) serta dilengkapi desain HMI.'],
+    ['Desain 3D susunan komponen LVMDP, yaitu panel utama yang menerima daya tegangan rendah dan mendistribusikannya ke beban atau sub-panel.', 'Model menampilkan tiga unit ACB, busbar utama horizontal, kelompok-kelompok MCCB sebagai feeder, serta jalur penghantar tiga fasa.']
   ];
   var cards = document.querySelectorAll('#portfolio .portfolio-item');
   var $ = function (id) { return document.getElementById(id); };
