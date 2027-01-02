@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
   <meta charset="utf-8">
@@ -138,6 +138,14 @@
     }
   </style>
 <style>#pf-slider-5 .pf-slide-img{object-fit:contain;background:#fff}</style>
+<style>
+  #proyek>.container{max-width:960px}
+  #proyek #pd-img{height:auto;aspect-ratio:16/9;object-fit:contain;background:#000}
+  #proyek #pd-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:10px;margin-top:12px;overflow:visible}
+  #proyek #pd-thumbs img{width:100%;height:70px}
+  #proyek .pd-teks p,#proyek #pd-desc p{text-align:justify;hyphens:auto;line-height:1.7;margin-bottom:16px}
+  #proyek #pd-desc p:last-child{margin-bottom:0}
+</style>
 </head>
 
 <body class="index-page">
@@ -1258,8 +1266,8 @@
       <div class="container">
         <a href="#portfolio" class="btn btn-outline-secondary mb-4"><i class="bi bi-arrow-left"></i> Kembali ke Portfolio</a>
         <div class="row gy-4">
-          <div class="col-lg-8"><img id="pd-img" src="data:," alt=""><div id="pd-thumbs"></div></div>
-          <div class="col-lg-4"><h2 id="pd-title"></h2><p id="pd-date"></p><div id="pd-badges" class="portfolio-badges mb-3"></div><div id="pd-desc"></div></div>
+          <div class="col-12"><img id="pd-img" src="data:," alt=""><div id="pd-thumbs"></div></div>
+          <div class="col-12 pd-teks"><h2 id="pd-title"></h2><p id="pd-date"></p><div id="pd-badges" class="portfolio-badges mb-3"></div><div id="pd-desc"></div></div>
         </div>
       </div>
     </section>
